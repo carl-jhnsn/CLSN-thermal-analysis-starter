@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Temporary EnergyPlus runtime files
+eplusout.*
+eplusmtr.*
+eplustbl.*
+sqlite.err
