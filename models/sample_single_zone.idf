@@ -1,1 +1,281 @@
+! Single-Zone Building Thermal Model (Starter Sample IDF)
+! Schema-style input file for EnergyPlus thermal & envelope analysis
 
+  Version,26.2;
+
+  SimulationControl,
+    Yes,                     !- Do Zone Sizing Calculation
+    Yes,                     !- Do System Sizing Calculation
+    No,                      !- Do Plant Sizing Calculation
+    Yes,                     !- Run Simulation for Sizing Periods
+    Yes;                     !- Run Simulation for Weather File Run Periods
+
+  Building,
+    Starter_Thermal_Zone_Bldg, !- Name
+    0.0,                     !- North Axis (deg)
+    City,                    !- Terrain
+    0.04,                    !- Loads Convergence Tolerance Value
+    0.4,                     !- Temperature Convergence Tolerance Value (deltaC)
+    FullExterior,            !- Solar Distribution
+    25,                      !- Maximum Number of Warmup Days
+    6;                       !- Minimum Number of Warmup Days
+
+  Timestep,6;
+
+  Site:Location,
+    Algiers_Sample_Site,     !- Name
+    36.75,                   !- Latitude (deg)
+    3.04,                    !- Longitude (deg)
+    1.0,                     !- Time Zone (hr)
+    50.0;                    !- Elevation (m)
+
+  RunPeriod,
+    Full_Year_Sample,        !- Name
+    1,                       !- Begin Month
+    1,                       !- Begin Day of Month
+    ,                        !- Begin Year
+    12,                      !- End Month
+    31,                      !- End Day of Month
+    ,                        !- End Year
+    Monday,                  !- Day of Week for Start Day
+    Yes,                     !- Use Weather File Holidays and Special Days
+    Yes,                     !- Use Weather File Daylight Saving Period
+    No,                      !- Apply Weekend Holiday Rule
+    Yes,                     !- Use Weather File Rain Indicators
+    Yes;                     !- Use Weather File Snow Indicators
+
+  Material,
+    Concrete_150mm,          !- Name
+    MediumRough,             !- Roughness
+    0.15,                    !- Thickness (m)
+    1.75,                    !- Conductivity (W/m-K)
+    2200.0,                  !- Density (kg/m3)
+    880.0;                   !- Specific Heat (J/kg-K)
+
+  Material,
+    XPS_Insulation_80mm,     !- Name
+    Smooth,                  !- Roughness
+    0.08,                    !- Thickness (m)
+    0.034,                   !- Conductivity (W/m-K)
+    35.0,                    !- Density (kg/m3)
+    1450.0;                  !- Specific Heat (J/kg-K)
+
+  Material,
+    Gypsum_Plaster_15mm,     !- Name
+    Smooth,                  !- Roughness
+    0.015,                   !- Thickness (m)
+    0.40,                    !- Conductivity (W/m-K)
+    1000.0,                  !- Density (kg/m3)
+    840.0;                   !- Specific Heat (J/kg-K)
+
+  Construction,
+    Insulated_Ext_Wall,      !- Name
+    Concrete_150mm,          !- Outside Layer
+    XPS_Insulation_80mm,     !- Layer 2
+    Gypsum_Plaster_15mm;     !- Layer 3
+
+  Construction,
+    Roof_Assembly,           !- Name
+    Concrete_150mm,          !- Outside Layer
+    XPS_Insulation_80mm,     !- Layer 2
+    Gypsum_Plaster_15mm;     !- Layer 3
+
+  Construction,
+    Slab_On_Grade,           !- Name
+    Concrete_150mm,          !- Outside Layer
+    XPS_Insulation_80mm;     !- Layer 2
+
+  WindowMaterial:SimpleGlazingSystem,
+    Double_LowE_Glazing,     !- Name
+    1.60,                    !- U-Factor (W/m2-K)
+    0.45,                    !- Solar Heat Gain Coefficient
+    0.72;                    !- Visible Transmittance
+
+  Construction,
+    Double_Glazed_Window,    !- Name
+    Double_LowE_Glazing;     !- Outside Layer
+
+  GlobalGeometryRules,
+    UpperLeftCorner,         !- Starting Vertex Position
+    CounterClockwise,        !- Vertex Entry Direction
+    Relative;                !- Coordinate System
+
+  Zone,
+    Thermal_Zone_01,         !- Name
+    0.0,                     !- Direction of Relative North (deg)
+    0.0, 0.0, 0.0,           !- X,Y,Z Origin (m)
+    1,                       !- Type
+    1,                       !- Multiplier
+    autocalculate,           !- Ceiling Height (m)
+    autocalculate;           !- Volume (m3)
+
+  BuildingSurface:Detailed,
+    Wall_South,              !- Name
+    Wall,                    !- Surface Type
+    Insulated_Ext_Wall,      !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.50,                    !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0.0, 0.0, 3.0,           !- X,Y,Z 1
+    0.0, 0.0, 0.0,           !- X,Y,Z 2
+    10.0, 0.0, 0.0,          !- X,Y,Z 3
+    10.0, 0.0, 3.0;          !- X,Y,Z 4
+
+  BuildingSurface:Detailed,
+    Wall_North,              !- Name
+    Wall,                    !- Surface Type
+    Insulated_Ext_Wall,      !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.50,                    !- View Factor to Ground
+    4,                       !- Number of Vertices
+    10.0, 8.0, 3.0,          !- X,Y,Z 1
+    10.0, 8.0, 0.0,          !- X,Y,Z 2
+    0.0, 8.0, 0.0,           !- X,Y,Z 3
+    0.0, 8.0, 3.0;           !- X,Y,Z 4
+
+  BuildingSurface:Detailed,
+    Wall_East,               !- Name
+    Wall,                    !- Surface Type
+    Insulated_Ext_Wall,      !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.50,                    !- View Factor to Ground
+    4,                       !- Number of Vertices
+    10.0, 0.0, 3.0,          !- X,Y,Z 1
+    10.0, 0.0, 0.0,          !- X,Y,Z 2
+    10.0, 8.0, 0.0,          !- X,Y,Z 3
+    10.0, 8.0, 3.0;          !- X,Y,Z 4
+
+  BuildingSurface:Detailed,
+    Wall_West,               !- Name
+    Wall,                    !- Surface Type
+    Insulated_Ext_Wall,      !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.50,                    !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0.0, 8.0, 3.0,           !- X,Y,Z 1
+    0.0, 8.0, 0.0,           !- X,Y,Z 2
+    0.0, 0.0, 0.0,           !- X,Y,Z 3
+    0.0, 0.0, 3.0;           !- X,Y,Z 4
+
+  BuildingSurface:Detailed,
+    Roof_01,                 !- Name
+    Roof,                    !- Surface Type
+    Roof_Assembly,           !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Outdoors,                !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    SunExposed,              !- Sun Exposure
+    WindExposed,             !- Wind Exposure
+    0.0,                     !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0.0, 8.0, 3.0,           !- X,Y,Z 1
+    0.0, 0.0, 3.0,           !- X,Y,Z 2
+    10.0, 0.0, 3.0,          !- X,Y,Z 3
+    10.0, 8.0, 3.0;          !- X,Y,Z 4
+
+  BuildingSurface:Detailed,
+    Floor_01,                !- Name
+    Floor,                   !- Surface Type
+    Slab_On_Grade,           !- Construction Name
+    Thermal_Zone_01,         !- Zone Name
+    ,                        !- Space Name
+    Ground,                  !- Outside Boundary Condition
+    ,                        !- Outside Boundary Condition Object
+    NoSun,                   !- Sun Exposure
+    NoWind,                  !- Wind Exposure
+    0.0,                     !- View Factor to Ground
+    4,                       !- Number of Vertices
+    0.0, 0.0, 0.0,           !- X,Y,Z 1
+    0.0, 8.0, 0.0,           !- X,Y,Z 2
+    10.0, 8.0, 0.0,          !- X,Y,Z 3
+    10.0, 0.0, 0.0;          !- X,Y,Z 4
+
+  FenestrationSurface:Detailed,
+    South_Window_01,         !- Name
+    Window,                  !- Surface Type
+    Double_Glazed_Window,    !- Construction Name
+    Wall_South,              !- Building Surface Name
+    ,                        !- Outside Boundary Condition Object
+    autocalculate,           !- View Factor to Ground
+    ,                        !- Frame and Divider Name
+    1.0,                     !- Multiplier
+    4,                       !- Number of Vertices
+    2.5, 0.0, 2.2,           !- X,Y,Z 1
+    2.5, 0.0, 1.0,           !- X,Y,Z 2
+    7.5, 0.0, 1.0,           !- X,Y,Z 3
+    7.5, 0.0, 2.2;           !- X,Y,Z 4
+
+  ScheduleTypeLimits,
+    Fraction,                !- Name
+    0.0,                     !- Lower Limit Value
+    1.0,                     !- Upper Limit Value
+    Continuous;              !- Numeric Type
+
+  Schedule:Compact,
+    Always_On_Frac,          !- Name
+    Fraction,                !- Schedule Type Limits Name
+    Through: 12/31,          !- Field 1
+    For: AllDays,            !- Field 2
+    Until: 24:00,1.0;        !- Field 3
+
+  Schedule:Compact,
+    Occupancy_Sched,         !- Name
+    Fraction,                !- Schedule Type Limits Name
+    Through: 12/31,          !- Field 1
+    For: Weekdays,           !- Field 2
+    Until: 08:00,0.0,        !- Field 3
+    Until: 18:00,1.0,        !- Field 4
+    Until: 24:00,0.1,        !- Field 5
+    For: AllOtherDays,       !- Field 6
+    Until: 24:00,0.0;        !- Field 7
+
+  People,
+    Zone_People,             !- Name
+    Thermal_Zone_01,         !- Zone or ZoneList Name
+    Occupancy_Sched,         !- Number of People Schedule Name
+    People,                  !- Number of People Calculation Method
+    6,                       !- Number of People
+    ,                        !- People per Floor Area
+    ,                        !- Floor Area per Person
+    0.3,                     !- Fraction Radiant
+    autocalculate,           !- Sensible Heat Fraction
+    Always_On_Frac;          !- Activity Level Schedule Name
+
+  Lights,
+    Zone_Lights,             !- Name
+    Thermal_Zone_01,         !- Zone or ZoneList Name
+    Occupancy_Sched,         !- Schedule Name
+    Watts/Area,              !- Design Level Calculation Method
+    ,                        !- Lighting Level (W)
+    8.0,                     !- Watts per Zone Floor Area (W/m2)
+    ,                        !- Watts per Person (W/person)
+    0.0,                     !- Return Air Fraction
+    0.4,                     !- Fraction Radiant
+    0.2,                     !- Fraction Visible
+    1.0;                     !- Fraction Replaceable
+
+  Output:Variable,*,Site Outdoor Air Drybulb Temperature,Hourly;
+  Output:Variable,*,Zone Mean Air Temperature,Hourly;
+  Output:Variable,*,Zone People Total Heating Rate,Hourly;
+  Output:Variable,*,Zone Lights Total Heating Rate,Hourly;
